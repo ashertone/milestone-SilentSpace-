@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SilentSpace — Study Zone Noise Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <div class="logo-dot"></div>
+        <div class="logo-text">
+          <span class="logo-title">SilentSpace</span>
+          <span class="logo-subtitle">Study Zone Noise Dashboard</span>
+        </div>
+      </div>
+      <nav class="navbar-right">
+        <a href="#" class="nav-link active" data-section="dashboard">Dashboard</a>
+        <a href="#" class="nav-link" data-section="analytics">Analytics</a>
+        <a href="#" class="nav-link" data-section="about">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- DASHBOARD SECTION -->
+      <section id="section-dashboard" class="page-section active-section">
+        <!-- Top panel -->
+        <section class="top-panel">
+          <div class="top-panel-left">
+            <h1 class="page-title">Find a calm corner, fast.</h1>
+            <p class="page-subtitle">
+              Live-like snapshot of your study room. Each zone shows its current noise level
+              so you can decide where to sit before you unpack your backpack.
+            </p>
+
+            <div class="status-message">
+              Data loaded from recent noise readings in the background.
+            </div>
+          </div>
+
+          <div class="top-panel-right">
+            <div class="summary-card glass">
+              <div class="summary-header">
+                <span class="summary-title">Current snapshot</span>
+              </div>
+              <div class="summary-body">
+                <div class="summary-item">
+                  <span class="summary-label">Total zones</span>
+                  <span id="statTotalZones" class="summary-value">–</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Quiet</span>
+                  <span id="statQuietZones" class="summary-value quiet-text">–</span>
+                </div>
+                <div class="summary-item">
+                  <span class="summary-label">Noisy</span>
+                  <span id="statNoisyZones" class="summary-value noisy-text">–</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Controls: search + filters -->
+        <section class="controls-row">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Search zones (e.g. Window-side Desks, Table B)..."
+            />
+          </div>
+          <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="quiet">Quiet</button>
+            <button class="filter-btn" data-filter="noisy">Noisy</button>
+          </div>
+        </section>
+
+        <!-- Zones grid -->
+        <section class="zones-section">
+          <div id="zonesGrid" class="zones-grid">
+            <!-- Cards injected by JS -->
+          </div>
+          <div id="emptyState" class="empty-state hidden">
+            <p>No zones match your filters/search right now.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ANALYTICS SECTION -->
+      <section id="section-analytics" class="page-section">
+        <div class="analytics-header">
+          <h1 class="page-title">Analytics</h1>
+          <p class="page-subtitle">
+            Quick stats based on the current snapshot of your study zones.
+          </p>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <h3>Average noise level</h3>
+            <p id="analyticsAvgDb" class="analytics-big">– dB</p>
+          </div>
+          <div class="analytics-card">
+            <h3>Quiet zones</h3>
+            <p class="analytics-big">
+              <span id="analyticsQuietCount">–</span>
+            </p>
+            <p class="analytics-note" id="analyticsQuietPercent">–</p>
+          </div>
+          <div class="analytics-card">
+            <h3>Noisy zones</h3>
+            <p class="analytics-big">
+              <span id="analyticsNoisyCount">–</span>
+            </p>
+            <p class="analytics-note" id="analyticsNoisyPercent">–</p>
+          </div>
+        </div>
+
+        <div class="analytics-bars">
+          <div class="analytics-bar-labels">
+            <span>Quiet</span>
+            <span>Noisy</span>
+          </div>
+          <div class="analytics-bar-track">
+            <div id="analyticsQuietBar" class="analytics-bar-segment quiet"></div>
+            <div id="analyticsNoisyBar" class="analytics-bar-segment noisy"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section id="section-about" class="page-section">
+        <div class="analytics-header">
+          <h1 class="page-title">About SilentSpace</h1>
+          <p class="page-subtitle">
+            SilentSpace is a prototype for an intelligent study zone monitoring system created for a college project.
+          </p>
+        </div>
+
+        <p class="about-text">
+          The goal of SilentSpace is to help students quickly see which parts of a shared study area are
+          actually usable for focus. Behind the scenes, we collect noise readings (in decibels) from
+          different spots in the room, and then classify each zone as either <strong>Quiet</strong> or
+          <strong>Noisy</strong> based on thresholds.
+        </p>
+
+        <ul class="about-list">
+          <li><strong>Data source:</strong> urban noise readings (Kaggle dataset adapted for indoor study spaces).</li>
+          <li><strong>Model idea:</strong> decibel-based classification into noisy / not noisy zones.</li>
+          <li><strong>Tech stack:</strong> HTML, CSS, JavaScript for the dashboard UI.</li>
+          <li><strong>Use case:</strong> students can quickly pick a zone that matches their focus level before sitting down.</li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>SilentSpace · Prototype dashboard for intelligent study zone noise monitoring.</span>
+    </footer>
+  </div>
+
+  <!-- CSV Parser (PapaParse) -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
